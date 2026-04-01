@@ -1,0 +1,54 @@
+# Stack local: PostgreSQL + API Go.
+# Uso (desde la raíz del repo):
+#   docker compose up --build
+# Primera vez o esquema nuevo: docker compose down -v && docker compose up --build
+#
+# Health: GET http://localhost:8080/api/health
+# Login dev (placeholder): POST /api/auth/login  {"email":"admin@local.test","contraseña":"demo"}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: tickets
+      POSTGRES_DB: sistema_tickets
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/001_esquema_inicial.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./backend/migrations/002_triggers.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ./backend/migrations/003_password_hash_usuarios.sql:/docker-entrypoint-initdb.d/03.sql:ro
+      - ./deploy/postgres-docker-seed.sql:/docker-entrypoint-initdb.d/99-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tickets -d sistema_tickets"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://tickets:tickets@postgres:5432/sistema_tickets?sslmode=disable
+      JWT_SECRET: cambiar-en-produccion-usar-secreto-largo-y-aleatorio-min-32
+      JWT_ACCESS_DURATION: 15m
+      JWT_REFRESH_DURATION: 168h
+      CORS_ORIGIN: "*"
+      UPLOAD_DIR: /data/adjuntos
+      AUTH_DEV_PLACEHOLDER: "true"
+    volumes:
+      - adjuntos_data:/data/adjuntos
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  adjuntos_data:

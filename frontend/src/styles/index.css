@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Tokens de color (RGB separados por espacio) para usar con
+ * `rgb(var(--token) / <alpha-value>)` en tailwind.config.
+ * Ajustar aquí para retocar tema sin cambiar cada componente.
+ */
+@layer base {
+  :root {
+    /* Primary — alineado a blue-600 / blue-700 */
+    --color-primary: 37 99 235;
+    --color-primary-hover: 29 78 216;
+    --color-primary-fg: 255 255 255;
+    --color-primary-soft: 219 234 254;
+    --color-primary-soft-fg: 30 58 138;
+
+    /* Superficies */
+    --color-surface: 255 255 255;
+    --color-surface-muted: 249 250 251;
+    --color-surface-inverse: 17 24 39;
+
+    /* Bordes — gray-100 / 200 / 300 */
+    --color-border-subtle: 243 244 246;
+    --color-border: 229 231 235;
+    --color-border-strong: 209 213 219;
+
+    /* Texto — gray-900 / 800 / 600 / 500 */
+    --color-foreground: 17 24 39;
+    --color-foreground-secondary: 31 41 55;
+    --color-foreground-muted: 75 85 99;
+    --color-foreground-subtle: 107 114 128;
+
+    /* Danger — alertas y estados críticos */
+    --color-danger: 220 38 38;
+    --color-danger-bg: 254 242 242;
+    --color-danger-border: 254 202 202;
+    --color-danger-text: 127 29 29;
+
+    /* Warning */
+    --color-warning-bg: 255 251 235;
+    --color-warning-border: 253 230 138;
+    --color-warning-text: 69 26 3;
+
+    /* Success */
+    --color-success-bg: 240 253 244;
+    --color-success-border: 187 247 208;
+    --color-success-text: 20 83 45;
+
+    /* Anillo de foco — blue-500 */
+    --color-ring: 59 130 246;
+  }
+}

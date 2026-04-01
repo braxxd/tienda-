@@ -1,0 +1,7 @@
+.git
+.env
+*.md
+docs
+data
+**/testdata
+**/*_test.go
